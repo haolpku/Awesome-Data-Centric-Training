@@ -1,0 +1,17 @@
+name: 🐛 Report an issue
+description: Broken link, wrong categorization, missing entry.
+title: "[Issue] <brief description>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      placeholder: Describe the issue (broken link, wrong section, missing entry…).
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix (optional)
+      placeholder: If you already know how to fix it, tell us or open a PR directly.

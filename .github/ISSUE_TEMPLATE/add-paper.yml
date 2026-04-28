@@ -1,0 +1,102 @@
+name: 📘 Add a paper
+description: Suggest a new paper to add to Awesome Data-Centric Training.
+title: "[Add] <Short name> — <Author et al.>, <Year>"
+labels: ["paper-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping us keep this list current! Fill out the fields below — we will take it from there.
+
+  - type: input
+    id: short_name
+    attributes:
+      label: Short name (e.g. LESS, DoReMi, ODM, NICE)
+      placeholder: e.g. LESS
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Full paper title
+      placeholder: e.g. "LESS: Selecting Influential Data for Targeted Instruction Tuning"
+    validations:
+      required: true
+
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      placeholder: e.g. Xia, Malladi, Gururangan, Arora, Chen
+    validations:
+      required: true
+
+  - type: input
+    id: venue_year
+    attributes:
+      label: Venue and year
+      placeholder: e.g. arXiv 2024 / NeurIPS 2024 / ICLR 2025
+    validations:
+      required: true
+
+  - type: dropdown
+    id: paradigm
+    attributes:
+      label: Which paradigm does this paper belong to?
+      options:
+        - Data Selection
+        - Data Mixture
+        - Data Reweighting
+        - Systems / Framework / Benchmark
+        - Survey
+        - Spans multiple (please explain below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Timing mode
+      options:
+        - Online (updates during training)
+        - Offline (precomputed before training)
+        - Both / Not applicable
+    validations:
+      required: true
+
+  - type: input
+    id: arxiv
+    attributes:
+      label: arXiv / paper link
+      placeholder: https://arxiv.org/abs/XXXX.YYYYY
+    validations:
+      required: true
+
+  - type: input
+    id: code
+    attributes:
+      label: Code link (if any)
+      placeholder: https://github.com/...
+
+  - type: textarea
+    id: one_liner
+    attributes:
+      label: One-line contribution (data-centric perspective)
+      description: |
+        Focus on **what the paper contributes as a data-centric method**, not a generic summary.
+        Good: "LESS picks per-example subsets by projecting and cosine-aligning gradients with a validation set."
+        Bad: "A new instruction-tuning method."
+      placeholder: e.g. "ODM formulates domain mixing as an Exp3 bandit with loss-based rewards during pre-training."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I verified the arXiv / paper link resolves.
+          required: true
+        - label: I checked this paper is not already in the list.
+          required: true
